@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Trias Oceanic · Charte graphique</title>
+<style>
+@font-face { font-family: 'Montserrat'; font-weight: 100 900; src: url('file:///Users/sohan/Trias%20Oceanic/Charte%20graphique/02-Police/Montserrat-VariableFont_wght.ttf') format('truetype'); }
+
+:root {
+  --white: #ffffff;
+  --ink: #13241f;
+  --mute: #4b5a54;
+  --subtle: #626c66;
+  --line: #e2e7e4;
+  --mist: #f1f4f3;
+  --deep: #0f3d2e;
+  --deepest: #0a2a20;
+  --copper: #b5793f;
+  --copperdim: #9a6533;
+  --copperlt: #ce9356;
+}
+@page { size: 297mm 210mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--white); }
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  font-size: 10pt;
+  line-height: 1.6;
+}
+.page {
+  width: 297mm; height: 210mm;
+  position: relative; overflow: hidden;
+  padding: 18mm 20mm 22mm;
+  page-break-after: always;
+  background: var(--white);
+}
+.page:last-child { page-break-after: auto; }
+
+/* Page furniture */
+.folio {
+  position: absolute; left: 20mm; right: 20mm; bottom: 10mm;
+  display: flex; justify-content: space-between;
+  border-top: 1px solid var(--line); padding-top: 3mm;
+  font-size: 7pt; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--subtle);
+}
+.eyebrow {
+  font-size: 7.5pt; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mute);
+}
+.eyebrow .no { color: var(--copper); margin-right: 3mm; }
+h1 {
+  font-weight: 800; text-transform: uppercase; line-height: 1.05; letter-spacing: 0.005em;
+  font-size: 26pt; margin-top: 3mm; color: var(--ink);
+}
+h2 { font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); }
+.lead { margin-top: 4mm; color: var(--mute); max-width: 120mm; font-size: 10pt; line-height: 1.7; }
+p { color: var(--mute); }
+.cap { font-size: 7pt; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--subtle); margin-top: 2.5mm; }
+.cap b { color: var(--ink); font-weight: 600; }
+.mono { font-variant-numeric: tabular-nums; }
+
+/* Cover */
+.cover { background: var(--deep); color: var(--white); padding: 0; display: grid; grid-template-rows: 1fr auto; }
+.cover-main { display: flex; flex-direction: column; justify-content: center; padding: 0 24mm; }
+.cover-main img { width: 150mm; }
+.cover-title { margin-top: 18mm; border-top: 1px solid rgba(241,244,243,0.18); padding-top: 7mm; display: flex; justify-content: space-between; align-items: end; }
+.cover-title h1 { color: var(--white); font-size: 32pt; margin: 0; }
+.cover-title .meta { font-size: 7.5pt; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(241,244,243,0.6); text-align: right; line-height: 1.9; }
+.cover-band { background: var(--deepest); padding: 7mm 24mm; display: flex; justify-content: space-between; font-size: 7.5pt; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(241,244,243,0.6); }
+.cover-band .cu { color: var(--copperlt); }
+
+/* Grid helpers */
+.cols { display: grid; gap: 10mm; margin-top: 10mm; }
+.c2 { grid-template-columns: 1fr 1fr; }
+.c3 { grid-template-columns: repeat(3, 1fr); }
+.c4 { grid-template-columns: repeat(4, 1fr); }
+.c-intro { grid-template-columns: 82mm 1fr; gap: 14mm; }
+
+.tile { border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
+.tile.dark { background: var(--deep); border-color: var(--deep); }
+.tile.deepest { background: var(--deepest); border-color: var(--deepest); }
+.tile.mist { background: var(--mist); border-color: var(--mist); }
+
+/* Page 2 : concept */
+.hero-logo { height: 92mm; }
+.hero-logo img { width: 135mm; }
+.plist { list-style: none; margin-top: 6mm; }
+.plist li { position: relative; padding: 3mm 0 3mm 7mm; border-top: 1px solid var(--line); color: var(--mute); font-size: 9pt; }
+.plist li:last-child { border-bottom: 1px solid var(--line); }
+.plist li::before { content: ''; position: absolute; left: 0; top: 5.2mm; width: 2mm; height: 2mm; background: var(--copper); }
+.plist li b { color: var(--ink); font-weight: 600; }
+.anatomy { display: grid; grid-template-columns: 22mm 1fr; gap: 0 4mm; margin-top: 6mm; font-size: 9pt; }
+.anatomy dt { font-weight: 700; color: var(--copper); font-size: 8pt; letter-spacing: 0.08em; padding: 2.4mm 0; border-top: 1px solid var(--line); }
+.anatomy dd { color: var(--mute); padding: 2.4mm 0; border-top: 1px solid var(--line); }
+
+/* Page 3 : versions */
+.v-big { height: 56mm; }
+.v-big img { width: 105mm; }
+.v-small { height: 40mm; }
+.v-small img.icon { width: 24mm; }
+.v-small img.fav { width: 22mm; }
+.filetable { width: 100%; border-collapse: collapse; margin-top: 8mm; font-size: 8.5pt; }
+.filetable td { padding: 2.2mm 0; border-top: 1px solid var(--line); color: var(--mute); }
+.filetable tr:last-child td { border-bottom: 1px solid var(--line); }
+.filetable td:first-child { color: var(--ink); font-weight: 600; padding-right: 4mm; }
+.filetable td:last-child { font-weight: 500; color: var(--ink); white-space: nowrap; }
+
+/* Page 4 : zone + interdits */
+.zone { height: 62mm; position: relative; }
+.zone .frame { position: relative; padding: 5mm; outline: 1px dashed var(--copper); outline-offset: 0; }
+.zone .frame img { width: 52mm; display: block; }
+.zone .x { position: absolute; font-size: 7pt; font-weight: 700; color: var(--copper); }
+.dont .tile { height: 38mm; overflow: hidden; position: relative; }
+.dont .tile img { width: 52mm; }
+.dont .mark { position: absolute; top: 2.5mm; left: 2.5mm; width: 5mm; height: 5mm; background: var(--ink); color: var(--white); font-size: 7pt; font-weight: 700; display: flex; align-items: center; justify-content: center; line-height: 1; }
+.dont .tile.dark .mark { background: var(--white); color: var(--ink); }
+.dont p { font-size: 8.5pt; margin-top: 2.5mm; }
+.dont p b { color: var(--ink); font-weight: 600; display: block; }
+.f-hue { filter: hue-rotate(160deg) saturate(1.6); }
+.f-stretch { transform: scale(1.35, 0.8); }
+.f-shadow { filter: drop-shadow(1.2mm 1.2mm 1.2mm rgba(0,0,0,0.45)); }
+.photo-busy { background: repeating-linear-gradient(45deg, var(--copperlt) 0 3mm, var(--mute) 3mm 6mm, var(--mist) 6mm 9mm); border: 0; }
+
+/* Page 5 : couleurs */
+.swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5mm; margin-top: 4mm; }
+.sw .chip { height: 22mm; border: 1px solid transparent; }
+.sw .chip.edge { border-color: var(--line); }
+.sw .name { margin-top: 2.5mm; font-weight: 700; font-size: 8.5pt; color: var(--ink); }
+.sw .val { font-size: 7.5pt; color: var(--mute); line-height: 1.55; font-weight: 500; }
+.sw .use { font-size: 7pt; color: var(--subtle); margin-top: 1mm; font-weight: 500; }
+.grp { margin-top: 7mm; }
+.grp:first-of-type { margin-top: 8mm; }
+.ratio { display: flex; height: 7mm; margin-top: 3mm; }
+.ratio span { display: block; }
+.note { margin-top: 5mm; font-size: 8pt; color: var(--subtle); border-left: 2px solid var(--copper); padding-left: 3mm; }
+
+/* Page 6 : typo */
+.aa { font-size: 120pt; font-weight: 800; line-height: 0.9; color: var(--deep); letter-spacing: -0.01em; }
+.glyphs { margin-top: 6mm; font-size: 12pt; font-weight: 500; color: var(--ink); line-height: 1.55; letter-spacing: 0.02em;  }
+.weights { margin-top: 2mm; }
+.weights div { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding: 2.2mm 0; }
+.weights div:last-child { border-bottom: 1px solid var(--line); }
+.weights .s { font-size: 15pt; color: var(--ink); line-height: 1.2; }
+.weights .l { font-size: 7pt; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--subtle); }
+.hier { border: 1px solid var(--line); padding: 8mm; margin-top: 2mm; }
+.hier .t { font-weight: 800; text-transform: uppercase; font-size: 20pt; line-height: 1.05; margin-top: 3mm; }
+.hier .t .cu { color: var(--copper); }
+.hier .b { margin-top: 3mm; font-size: 9.5pt; line-height: 1.6; color: var(--mute); }
+.spec { margin-top: 4mm; font-size: 8pt; }
+.spec div { display: grid; grid-template-columns: 30mm 1fr; border-top: 1px solid var(--line); padding: 1.8mm 0; }
+.spec div:last-child { border-bottom: 1px solid var(--line); }
+.spec dt { font-weight: 600; color: var(--ink); }
+.spec dd { color: var(--mute); }
+
+/* Page 7 : style */
+.btn { display: inline-flex; align-items: center; gap: 2mm; font-size: 8pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; padding: 3.2mm 6mm; border: 1px solid transparent; }
+.btn-copper { background: var(--copper); color: var(--white); }
+.btn-ghost { border-color: var(--line); color: var(--ink); }
+.demo { border: 1px solid var(--line); padding: 7mm; height: 56mm; display: flex; flex-direction: column; justify-content: center; gap: 4mm; }
+.nums { list-style: none; }
+.nums li { display: grid; grid-template-columns: 9mm 1fr; border-top: 1px solid var(--line); padding: 2mm 0; font-size: 8.5pt; color: var(--ink); font-weight: 600; }
+.nums li:last-child { border-bottom: 1px solid var(--line); }
+.nums li span { color: var(--copper); font-weight: 800; }
+.rhythm { display: flex; flex-direction: column; height: 56mm; border: 1px solid var(--line); }
+.rhythm div { flex: 1; display: flex; align-items: center; padding: 0 5mm; font-size: 7pt; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--subtle); }
+.rhythm .m { background: var(--mist); }
+.rhythm .g { background: var(--deep); color: rgba(241,244,243,0.75); }
+.rhythm .d { background: var(--deepest); color: rgba(241,244,243,0.55); }
+.tree { font-size: 8.5pt; margin-top: 4mm; }
+.tree div { display: grid; grid-template-columns: 52mm 1fr; border-top: 1px solid var(--line); padding: 2mm 0; }
+.tree div:last-child { border-bottom: 1px solid var(--line); }
+.tree dt { font-weight: 600; color: var(--ink); }
+.tree dd { color: var(--mute); }
+</style>
+</head>
+<body>
+
+<!-- 1 · COUVERTURE -->
+<section class="page cover">
+  <div class="cover-main">
+    <img src="file:///Users/sohan/Trias%20Oceanic/Charte%20graphique/01-Logo/SVG/logo-inverse.svg" alt="Trias Oceanic">
+    <div class="cover-title">
+      <h1>Charte graphique</h1>
+      <div class="meta">Version 1.0<br>Octobre 2026</div>
+    </div>
+  </div>
+  <div class="cover-band">
+    <span>Équipements miniers et forage · Papouasie-Nouvelle-Guinée</span>
+    <span class="cu">Rigs · Fluids · Fire</span>
+  </div>
+</section>
+
+<!-- 2 · LE LOGO -->
+<section class="page">
+  <div class="eyebrow"><span class="no">01</span>Le logo</div>
+  <h1>Un cristal, trois strates.</h1>
+  <div class="cols c-intro">
+    <div>
+      <p class="lead" style="margin-top:0">Le symbole est un hexagone facetté, comme un cristal minéral, traversé de trois strates géologiques. La strate centrale, en cuivre, est la veine de minerai : la ressource.</p>
+      <dl class="anatomy">
+        <dt>Symbole</dt><dd>Hexagone deux tons (vert profond / vert le plus profond) et trois strates.</dd>
+        <dt>TRIAS</dt><dd>Montserrat ExtraBold, vert profond.</dd>
+        <dt>OCEANIC</dt><dd>Montserrat SemiBold, cuivre, lettres espacées.</dd>
+        <dt>Signature</dt><dd>RIGS · FLUIDS · FIRE, une strate par métier.</dd>
+      </dl>
+      <p style="margin-top:6mm; font-size:8.5pt;">Univers visuel : forage, géologie, minéral. « Oceanic » fait partie du nom, pas du métier : pas d'imagerie marine (vagues, océan, globe).</p>
+    </div>
+    <div>
+      <div class="tile hero-logo"><img src="file:///Users/sohan/Trias%20Oceanic/Charte%20graphique/01-Logo/SVG/logo-principal.svg" alt=""></div>
+      <div class="cap"><b>Logo principal</b> · version de référence, sur fond blanc</div>
+    </div>
+  </div>
+  <div class="folio"><span>Trias Oceanic · Charte graphique</span><span>02</span></div>
+</section>
+
+<!-- 3 · VERSIONS -->
+<section class="page">
+  <div class="eyebrow"><span class="no">02</span>Les versions</div>
+  <h1>Le bon fichier pour chaque fond.</h1>
+  <div class="cols c2" style="margin-top:8mm; gap:6mm;">
+    <div>
+      <div class="tile v-big"><img src="file:///Users/sohan/Trias%20Oceanic/Charte%20graphique/01-Logo/SVG/logo-principal.svg" alt=""></div>
+      <div class="cap"><b>Principal</b> · fonds blancs et clairs · logo-principal.svg</div>
+    </div>
+    <div>
+      <div class="tile dark v-big"><img src="file:///Users/sohan/Trias%20Oceanic/Charte%20graphique/01-Logo/SVG/logo-inverse.svg" alt=""></div>
+      <div class="cap"><b>Inversé</b> · fonds verts et sombres · logo-inverse.svg</div>
+    </div>
+  </div>
+  <div class="cols c4" style="margin-top:6mm; gap:6mm; grid-template-columns: 1fr 1fr 1fr 1.9fr;">
+    <div>
+      <div class="tile v-small"><img class="icon" src="file:///Users/sohan/Trias%20Oceanic/Charte%20graphique/01-Logo/SVG/icon.svg" alt=""></div>
+      <div class="cap"><b>Symbole</b> · fond clair</div>
+    </div>
+    <div>
+      <div class="tile deepest v-small"><img class="icon" src="file:///Users/sohan/Trias%20Oceanic/Charte%20graphique/01-Logo/SVG/icon-inverse.svg" alt=""></div>
+      <div class="cap"><b>Symbole</b> · fond sombre</div>
+    </div>
+    <div>
+      <div class="tile mist v-small"><img class="fav" src="file:///Users/sohan/Trias%20Oceanic/Charte%20graphique/01-Logo/SVG/favicon.svg" alt=""></div>
+      <div class="cap"><b>Favicon</b> · onglet, avatar, app</div>
+    </div>
+    <table class="filetable" style="margin-top:0">
+      <tr><td>Impression, web, signalétique</td><td>SVG/</td></tr>
+      <tr><td>Word, PowerPoint, e-mail</td><td>PNG/ · 800 ou 1600 px</td></tr>
+      <tr><td>Aperçu de lien (réseaux)</td><td>PNG/og-image.png</td></tr>
+      <tr><td>Retoucher le texte du logo</td><td>SVG-editable/</td></tr>
+    </table>
+  </div>
+  <p style="margin-top:6mm; font-size:8pt; color:var(--subtle);">Les SVG du dossier « SVG » ont le texte vectorisé : ils s'affichent à l'identique partout, sans police installée. Les fichiers « SVG-editable » gardent le texte modifiable et demandent Montserrat.</p>
+  <div class="folio"><span>Trias Oceanic · Charte graphique</span><span>03</span></div>
+</section>
+
+<!-- 4 · BON USAGE -->
+<section class="page">
+  <div class="eyebrow"><span class="no">03</span>Bon usage</div>
+  <h1>Laisser respirer, ne pas retoucher.</h1>
+  <div class="cols c-intro" style="margin-top:8mm;">
+    <div>
+      <div class="tile zone">
+        <div class="frame"><img src="file:///Users/sohan/Trias%20Oceanic/Charte%20graphique/01-Logo/SVG/logo-principal.svg" alt=""></div>
+      </div>
+      <div class="cap"><b>Zone de protection</b> · aucun élément dans le cadre</div>
+      <p style="margin-top:4mm; font-size:8.5pt;">Garder autour du logo un espace libre au moins égal à la moitié de la hauteur du symbole. Taille minimale du logo complet : 60 mm de large en impression, 240 px à l'écran, pour que la signature reste lisible. En dessous, utiliser le symbole seul.</p>
+    </div>
+    <div class="dont">
+      <div class="cols c2" style="margin-top:0; gap:6mm 6mm;">
+        <div>
+          <div class="tile"><span class="mark">✕</span><img class="f-hue" src="file:///Users/sohan/Trias%20Oceanic/Charte%20graphique/01-Logo/SVG/logo-principal.svg" alt=""></div>
+          <p><b>Changer les couleurs</b>Le vert et le cuivre sont fixes.</p>
+        </div>
+        <div>
+          <div class="tile"><span class="mark">✕</span><img class="f-stretch" src="file:///Users/sohan/Trias%20Oceanic/Charte%20graphique/01-Logo/SVG/logo-principal.svg" alt=""></div>
+          <p><b>Déformer</b>Toujours redimensionner en gardant les proportions.</p>
+        </div>
+        <div>
+          <div class="tile"><span class="mark">✕</span><img class="f-shadow" src="file:///Users/sohan/Trias%20Oceanic/Charte%20graphique/01-Logo/SVG/logo-principal.svg" alt=""></div>
+          <p><b>Ajouter une ombre ou un contour</b>Le logo reste en aplats.</p>
+        </div>
+        <div>
+          <div class="tile dark"><span class="mark">✕</span><img src="file:///Users/sohan/Trias%20Oceanic/Charte%20graphique/01-Logo/SVG/logo-principal.svg" alt=""></div>
+          <p><b>Principal sur fond vert</b>Sur fond sombre, utiliser la version inversée.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span>Trias Oceanic · Charte graphique</span><span>04</span></div>
+</section>
+
+<!-- 5 · COULEURS -->
+<section class="page">
+  <div class="eyebrow"><span class="no">04</span>Couleurs</div>
+  <h1>Vert d'ancrage, cuivre en accent.</h1>
+
+  <div class="grp">
+    <h2>Principales</h2>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:var(--deep)"></div><div class="name">Vert profond</div><div class="val mono">#0F3D2E<br>RGB 15 · 61 · 46</div><div class="use">Couleur d'ancrage</div></div>
+      <div class="sw"><div class="chip" style="background:var(--deepest)"></div><div class="name">Vert le plus profond</div><div class="val mono">#0A2A20<br>RGB 10 · 42 · 32</div><div class="use">Pied de page, fonds sombres</div></div>
+      <div class="sw"><div class="chip" style="background:var(--copper)"></div><div class="name">Cuivre</div><div class="val mono">#B5793F<br>RGB 181 · 121 · 63</div><div class="use">Accent unique</div></div>
+      <div class="sw"><div class="chip" style="background:var(--copperlt)"></div><div class="name">Cuivre clair</div><div class="val mono">#CE9356<br>RGB 206 · 147 · 86</div><div class="use">Accent sur fond vert</div></div>
+      <div class="sw"><div class="chip" style="background:var(--copperdim)"></div><div class="name">Cuivre foncé</div><div class="val mono">#9A6533<br>RGB 154 · 101 · 51</div><div class="use">Survol des boutons</div></div>
+    </div>
+  </div>
+
+  <div class="grp">
+    <h2>Texte, fonds et lignes</h2>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:var(--ink)"></div><div class="name">Encre</div><div class="val mono">#13241F<br>RGB 19 · 36 · 31</div><div class="use">Titres, texte principal</div></div>
+      <div class="sw"><div class="chip" style="background:var(--mute)"></div><div class="name">Gris muet</div><div class="val mono">#4B5A54<br>RGB 75 · 90 · 84</div><div class="use">Texte courant</div></div>
+      <div class="sw"><div class="chip" style="background:var(--subtle)"></div><div class="name">Gris discret</div><div class="val mono">#626C66<br>RGB 98 · 108 · 102</div><div class="use">Petites mentions</div></div>
+      <div class="sw"><div class="chip edge" style="background:var(--mist)"></div><div class="name">Brume</div><div class="val mono">#F1F4F3<br>RGB 241 · 244 · 243</div><div class="use">Bandeaux alternés</div></div>
+      <div class="sw"><div class="chip edge" style="background:var(--line)"></div><div class="name">Ligne</div><div class="val mono">#E2E7E4<br>RGB 226 · 231 · 228</div><div class="use">Filets, bordures</div></div>
+    </div>
+  </div>
+
+  <div class="cols c2" style="margin-top:7mm; gap:10mm;">
+    <div>
+      <h2>Proportions</h2>
+      <div class="ratio">
+        <span style="flex:62; background:var(--white); border:1px solid var(--line); border-right:0;"></span>
+        <span style="flex:18; background:var(--mist);"></span>
+        <span style="flex:13; background:var(--deep);"></span>
+        <span style="flex:7; background:var(--copper);"></span>
+      </div>
+      <div class="cap">Blanc · Brume · Vert · <b>Cuivre ≤ 8 %</b></div>
+    </div>
+    <div>
+      <p class="note" style="margin-top:0">Fond principal : Blanc #FFFFFF. Un seul accent cuivre par page. Jamais deux sections vertes à la suite. Valeurs CMJN et Pantone : à étalonner avec l'imprimeur à partir des valeurs HEX ci-dessus.</p>
+    </div>
+  </div>
+  <div class="folio"><span>Trias Oceanic · Charte graphique</span><span>05</span></div>
+</section>
+
+<!-- 6 · TYPOGRAPHIE -->
+<section class="page">
+  <div class="eyebrow"><span class="no">05</span>Typographie</div>
+  <h1>Une seule famille : Montserrat.</h1>
+  <div class="cols" style="grid-template-columns: 1fr 1fr 1.1fr; gap:10mm; margin-top:8mm;">
+    <div>
+      <div class="aa">Aa</div>
+      <div class="glyphs">ABCDEFGHIJKLM<br>NOPQRSTUVWXYZ<br>abcdefghijklm<br>nopqrstuvwxyz<br>0123456789 éèàçù &amp; % €</div>
+      <p style="margin-top:5mm; font-size:8pt;">Police gratuite, licence libre SIL OFL. Fichiers fournis dans le dossier <b style="color:var(--ink); font-weight:600">02-Police</b>.</p>
+    </div>
+    <div class="weights">
+      <div><span class="s" style="font-weight:400">Regular</span><span class="l">400</span></div>
+      <div><span class="s" style="font-weight:500">Medium</span><span class="l">500</span></div>
+      <div><span class="s" style="font-weight:600">SemiBold</span><span class="l">600</span></div>
+      <div><span class="s" style="font-weight:700">Bold</span><span class="l">700</span></div>
+      <div><span class="s" style="font-weight:800">ExtraBold</span><span class="l">800</span></div>
+    </div>
+    <div>
+      <div class="hier">
+        <div class="eyebrow">Étiquette</div>
+        <div class="t">Drilling rigs, <span class="cu">fluids</span> &amp; fire.</div>
+        <div class="b">Le texte courant est en Regular, gris muet, avec un interligne généreux pour rester lisible.</div>
+      </div>
+      <dl class="spec">
+        <div><dt>Titres</dt><dd>ExtraBold 800, majuscules, interligne serré</dd></div>
+        <div><dt>Sous-titres</dt><dd>SemiBold 600 ou Bold 700</dd></div>
+        <div><dt>Texte courant</dt><dd>Regular 400 ou Medium 500, interligne 1,6</dd></div>
+        <div><dt>Étiquettes</dt><dd>SemiBold 600, majuscules, lettres espacées 0,2 em</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="folio"><span>Trias Oceanic · Charte graphique</span><span>06</span></div>
+</section>
+
+<!-- 7 · STYLE GRAPHIQUE -->
+<section class="page">
+  <div class="eyebrow"><span class="no">06</span>Style graphique</div>
+  <h1>Sobre, net, industriel.</h1>
+  <div class="cols c3" style="margin-top:8mm; gap:8mm;">
+    <div>
+      <div class="demo">
+        <div><span class="btn btn-copper">Request a quote →</span></div>
+        <div><span class="btn btn-ghost">Our partners</span></div>
+      </div>
+      <div class="cap"><b>Angles droits</b> · boutons, cadres et cartes sans arrondi</div>
+    </div>
+    <div>
+      <div class="demo">
+        <ul class="nums">
+          <li><span>01</span>Drilling rigs</li>
+          <li><span>02</span>Drilling fluids</li>
+          <li><span>03</span>Fire suppression</li>
+        </ul>
+      </div>
+      <div class="cap"><b>Filets fins</b> · 1 px Ligne, numéros en cuivre</div>
+    </div>
+    <div>
+      <div class="rhythm">
+        <div>Blanc</div><div class="m">Brume</div><div>Blanc</div><div class="g">Bandeau vert</div><div class="d">Pied de page</div>
+      </div>
+      <div class="cap"><b>Rythme des sections</b> · un seul bandeau vert</div>
+    </div>
+  </div>
+  <div class="cols c2" style="margin-top:7mm; gap:10mm;">
+    <ul class="plist" style="margin-top:0">
+      <li><b>Photographie</b> industrielle réelle : engins, foreuses, terrain.</li>
+      <li><b>Color splash</b> : photo en noir et blanc, une seule couleur conservée.</li>
+      <li><b>Ton</b> éditorial sobre, phrases courtes, sans fioritures.</li>
+    </ul>
+    <div>
+      <h2>Contenu du dossier</h2>
+      <dl class="tree">
+        <div><dt>01-Logo/SVG</dt><dd>Logos vectoriels finaux</dd></div>
+        <div><dt>01-Logo/SVG-editable</dt><dd>Texte modifiable (Montserrat requis)</dd></div>
+        <div><dt>01-Logo/PNG</dt><dd>Images, fond transparent</dd></div>
+        <div><dt>02-Police</dt><dd>Montserrat, toutes graisses + licence</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="folio"><span>Trias Oceanic · Charte graphique</span><span>07</span></div>
+</section>
+
+</body>
+</html>
