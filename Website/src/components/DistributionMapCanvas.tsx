@@ -239,14 +239,11 @@ export default function DistributionMapCanvas() {
   )
 }
 
-// Survey-point marker (square dot + pulsing square halo + two-line label),
+// Survey-point marker (square dot + two-line label),
 // built as a real DOM tree — styles live in src/index.css (.dmap-*).
 function makeMarker(title: string, sub: string, labelAt: 'above' | 'below'): HTMLElement {
   const root = document.createElement('div')
   root.className = 'dmap-marker'
-
-  const halo = document.createElement('div')
-  halo.className = 'dmap-halo'
 
   const dot = document.createElement('div')
   dot.className = 'dmap-dot'
@@ -263,7 +260,7 @@ function makeMarker(title: string, sub: string, labelAt: 'above' | 'below'): HTM
   subEl.textContent = sub
 
   label.append(titleEl, subEl)
-  root.append(halo, dot, label)
+  root.append(dot, label)
   return root
 }
 

@@ -1,10 +1,24 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 
 // maplibre-gl weighs ~1 MB, so the map lives in its own chunk
 // (DistributionMapCanvas) that only downloads when the frame approaches the
 // viewport. The frame itself has fixed dimensions (.dmap-frame in index.css),
 // so the swap placeholder → map causes zero layout shift.
 const MapCanvas = lazy(() => import('./DistributionMapCanvas'))
+
+// No WebGL (hardware acceleration off, locked-down machines) makes maplibre
+// throw in its constructor; a failed chunk download throws too. Without this
+// boundary React unmounts the whole contact page. On error the frame keeps its
+// static placeholder.
+class MapBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    return this.state.failed ? null : this.props.children
+  }
+}
 
 export default function DistributionMap() {
   const frameRef = useRef<HTMLDivElement>(null)
@@ -37,9 +51,11 @@ export default function DistributionMap() {
           Distribution map
         </span>
         {near && (
-          <Suspense fallback={null}>
-            <MapCanvas />
-          </Suspense>
+          <MapBoundary>
+            <Suspense fallback={null}>
+              <MapCanvas />
+            </Suspense>
+          </MapBoundary>
         )}
       </div>
     </div>

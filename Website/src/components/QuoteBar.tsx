@@ -73,7 +73,7 @@ export default function QuoteBar({
                     onClick={() => onRemove(key)}
                     aria-label={`Remove ${item.name}`}
                   >
-                    <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
                       <path
                         d="M1 1l10 10M11 1L1 11"
                         stroke="currentColor"
@@ -86,6 +86,10 @@ export default function QuoteBar({
               )
             })}
           </ul>
+          {/* on phones the collapsed row only holds the toggle and the CTA */}
+          <button type="button" className="qbar-clear qbar-clear-list" onClick={onClear}>
+            Clear selection
+          </button>
         </div>
       )}
 
@@ -98,11 +102,13 @@ export default function QuoteBar({
           aria-controls="qbar-list"
         >
           <span className="qbar-count">{count}</span>{' '}
-          {count === 1 ? 'product selected' : 'products selected'}
+          <span>
+            <span className="qbar-lbl">{count === 1 ? 'product ' : 'products '}</span>selected
+          </span>
           <svg
             className={open ? 'qbar-chev open' : 'qbar-chev'}
-            width="11"
-            height="7"
+            width="12"
+            height="8"
             viewBox="0 0 12 8"
             fill="none"
             aria-hidden="true"
@@ -110,7 +116,7 @@ export default function QuoteBar({
             <path
               d="M1 6.5 6 1.5l5 5"
               stroke="currentColor"
-              strokeWidth="1.7"
+              strokeWidth="1.6"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
@@ -122,7 +128,7 @@ export default function QuoteBar({
             Clear
           </button>
           <a className="btn btn-copper" href="/contact/">
-            Request quote
+            Request a quote
           </a>
         </div>
       </div>

@@ -106,25 +106,43 @@ function useEdgeFade<T extends HTMLElement>() {
 // memo + a boolean prop: adding one product must not re-render the other 241.
 const ProductCard = memo(function ProductCard({
   p,
+  showCat,
   selected,
   onToggle,
 }: {
   p: Product
+  /** false when the category only repeats the range heading above the card */
+  showCat: boolean
   selected: boolean
   onToggle: (p: Product) => void
 }) {
   const src = imgSrc(p.image)
+  const [loaded, setLoaded] = useState(false)
   return (
     <li className="pcard">
       <figure className="pcard-img">
         {src ? (
-          <img src={src} alt={p.name} loading="lazy" decoding="async" width="400" height="300" />
+          <img
+            src={src}
+            alt={p.name}
+            loading="lazy"
+            decoding="async"
+            width="400"
+            height="300"
+            className={loaded ? 'in' : undefined}
+            // cached photos can finish before React attaches onLoad
+            ref={(el) => {
+              if (el?.complete) setLoaded(true)
+            }}
+            onLoad={() => setLoaded(true)}
+            onError={() => setLoaded(true)}
+          />
         ) : (
           <span className="pcard-noimg">Photo on request</span>
         )}
       </figure>
       <div className="pcard-body">
-        <p className="pcard-cat">{p.category}</p>
+        {showCat && <p className="pcard-cat">{p.category}</p>}
         <h3>{p.name}</h3>
         {p.description && (
           <p className="pcard-desc" title={p.description}>
@@ -155,17 +173,17 @@ const ProductCard = memo(function ProductCard({
               <path
                 d="M1 5.2 4.9 9 13 1"
                 stroke="currentColor"
-                strokeWidth="1.8"
+                strokeWidth="1.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
           ) : (
-            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
               <path
                 d="M6 1v10M1 6h10"
                 stroke="currentColor"
-                strokeWidth="1.7"
+                strokeWidth="1.6"
                 strokeLinecap="round"
               />
             </svg>
@@ -280,6 +298,7 @@ function BrandSection({
                 <ProductCard
                   key={`${p.category}-${p.name}-${i}`}
                   p={p}
+                  showCat={p.category !== p.group && p.category !== b.name}
                   selected={selectedKeys.has(quoteKey(toItem(p)))}
                   onToggle={onToggle}
                 />
@@ -520,11 +539,11 @@ export default function Catalogue() {
               <a
                 href="#all"
                 onClick={(e) => seeAll(e)}
-                className={!searching && view === 'all' ? 'on' : undefined}
+                className={!searching && view === 'all' ? 'cur' : undefined}
                 aria-current={!searching && view === 'all' ? 'true' : undefined}
               >
                 See all
-                <span className="n">{PRODUCTS.length}</span>
+                <span className="n">{searching ? resultCount : PRODUCTS.length}</span>
               </a>
             </div>
             <div className="brandbar-tools">
@@ -535,7 +554,7 @@ export default function Catalogue() {
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="1.6"
                   strokeLinecap="round"
                   aria-hidden="true"
                 >
@@ -568,7 +587,7 @@ export default function Catalogue() {
                 }}
               >
                 Top
-                <svg width="9" height="11" viewBox="0 0 10 14" fill="none" aria-hidden="true">
+                <svg width="9" height="12" viewBox="0 0 10 14" fill="none" aria-hidden="true">
                   <path
                     d="M5 13V1M1 5l4-4 4 4"
                     stroke="currentColor"
@@ -602,6 +621,7 @@ export default function Catalogue() {
                         <ProductCard
                           key={`${p.brand}-${p.name}-${i}`}
                           p={p}
+                          showCat
                           selected={quoteKeys.has(quoteKey(toItem(p)))}
                           onToggle={toggleProduct}
                         />
@@ -611,23 +631,11 @@ export default function Catalogue() {
                 </ul>
               ) : (
                 <div className="ssec-empty">
-                  <h2>No match.</h2>
+                  <h2>No match</h2>
                   <p className="lead">
                     Try a shorter code or a different word. Not listed does not mean not available:
                     we source to spec.
                   </p>
-                  <a className="backlink" href="/contact/">
-                    <span>Request a quote</span>
-                    <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-                      <path
-                        d="M1 5h12m-4-4 4 4-4 4"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </a>
                 </div>
               )}
             </div>

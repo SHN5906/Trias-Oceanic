@@ -93,15 +93,14 @@ export default function ContactForm() {
   if (status === 'success') {
     return (
       <div className="cform-done" role="status" ref={doneRef} tabIndex={-1}>
-        <p className="eyebrow" style={{ color: 'var(--copperdim)' }}>
+        <p className="eyebrow">
           Message sent
         </p>
         <p className="lead">Thanks, we'll get back to you within one business day.</p>
         <button
           type="button"
-          className="btn btn-ghost"
+          className="btn btn-ghost cform-again"
           onClick={() => setStatus('idle')}
-          style={{ marginTop: 22 }}
         >
           Send another
         </button>
@@ -161,9 +160,8 @@ export default function ContactForm() {
       <div>
         <button className="btn btn-copper" type="submit" disabled={status === 'submitting'}>
           {status === 'submitting' ? 'Sending…' : 'Send enquiry'}
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12" />
-            <polyline points="12 5 19 12 12 19" />
+<svg width="12" height="9" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+            <path d="M1 5h12m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
         {status === 'error' && (

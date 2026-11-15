@@ -43,10 +43,10 @@ export default function Brands() {
           {BRANDS.map((b) => (
             <a className="plate plate-link" key={b.name} href={`/products/#${b.key}`}>
               <span className="logo">
-                <img src={b.logo} alt={b.alt} />
+                <img src={b.logo} alt="" />
               </span>
               <span className="body">
-                <h3>{b.name}</h3>
+                <h3 className="sr-only">{b.alt}</h3>
                 <p>{b.desc}</p>
               </span>
             </a>

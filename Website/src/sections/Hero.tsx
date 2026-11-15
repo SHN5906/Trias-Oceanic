@@ -1,4 +1,4 @@
-import heroPhoto from '../assets/photos/hero.webp'
+import heroPhoto from '../assets/photos/hero-drill-pad.webp'
 
 export default function Hero() {
   return (
@@ -6,7 +6,7 @@ export default function Hero() {
       <div className="wrap hero-grid">
         <div>
           <h1 className="display anim d2">
-            Equipment, parts &amp; safety for mining in <span className="cu">Papua New Guinea</span>
+            Equipment, parts &amp; safety for mining in Papua New Guinea
           </h1>
           <p className="lead anim d3">
             Trias Oceanic sources, supplies and distributes equipment for the mining and exploration
@@ -22,17 +22,17 @@ export default function Hero() {
             </a>
           </div>
         </div>
-
-        <figure className="shot anim d3">
-          <img
-            src={heroPhoto}
-            alt="Excavator loading a haul truck at an open-pit mine"
-            width="1000"
-            height="1500"
-            fetchPriority="high"
-          />
-        </figure>
       </div>
+
+      <figure className="shot anim d3">
+        <img
+          src={heroPhoto}
+          alt="Core drilling rig on an exploration pad in the rainforest highlands, drill rods stacked in the foreground"
+          width="1536"
+          height="1024"
+          fetchPriority="high"
+        />
+      </figure>
     </section>
   )
 }

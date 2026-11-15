@@ -19,10 +19,7 @@ export default function Contact() {
         <section className="cpage">
           <div className="wrap cpage-grid">
             <div className="cpage-intro anim d2">
-              <p className="eyebrow">Contact</p>
-              <h1 className="display">
-                Let's work <span className="cu">together</span>
-              </h1>
+              <h1 className="display">Request a quote</h1>
               <p className="lead">
                 Tell us the scope, site location and timeline, and we'll get the right equipment to
                 your operation. We reply within one business day.
@@ -47,7 +44,7 @@ export default function Contact() {
           <div className="wrap cpage-back">
             <a className="backlink" href="/">
               <span>Back to home</span>
-              <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+              <svg width="12" height="9" viewBox="0 0 14 10" fill="none" aria-hidden="true">
                 <path
                   d="M1 5h12m-4-4 4 4-4 4"
                   stroke="currentColor"

@@ -1,22 +1,31 @@
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Cta from '../sections/Cta'
+import { PRODUCTS as CATALOGUE, type BrandKey } from '../data/products'
 import productMuster from '../assets/photos/product-muster.webp'
-import productSonmak from '../assets/photos/product-sonmak.webp'
-import productJsexplo from '../assets/photos/product-jsexplo.webp'
+import productSonmak from '../assets/photos/product-sonmak-field.webp'
+import productJsexplo from '../assets/photos/product-jsexplo-bits.webp'
 import productSinomud from '../assets/photos/product-sinomud.webp'
 
 type Product = {
   brand: string
+  key: BrandKey
   tag: string
   img: string
   desc: string
   items: string[]
 }
 
+// live count per brand, so the links never drift from the catalogue
+const COUNT = CATALOGUE.reduce<Record<string, number>>((c, p) => {
+  c[p.brand] = (c[p.brand] ?? 0) + 1
+  return c
+}, {})
+
 const PRODUCTS: Product[] = [
   {
     brand: 'Muster Fire',
+    key: 'musterfire',
     tag: 'Fire suppression',
     img: productMuster,
     desc: 'Automatic fire suppression for mobile equipment and fixed plant, plus manual extinguishers and fire risk assessments.',
@@ -27,6 +36,7 @@ const PRODUCTS: Product[] = [
   },
   {
     brand: 'Son-Mak',
+    key: 'sonmak',
     tag: 'Drilling rigs & tooling',
     img: productSonmak,
     desc: 'Exploration drilling rigs, mud pumps and the tooling that keeps them turning on site.',
@@ -34,6 +44,7 @@ const PRODUCTS: Product[] = [
   },
   {
     brand: 'JS Explo',
+    key: 'jsexplo',
     tag: 'Drilling tools · Jinshi Drilltech',
     img: productJsexplo,
     desc: 'Geological drilling tools by Jinshi Drilltech: the consumables exploration programmes burn through.',
@@ -41,6 +52,7 @@ const PRODUCTS: Product[] = [
   },
   {
     brand: 'SinoMud',
+    key: 'sinomud',
     tag: 'Drilling fluids',
     img: productSinomud,
     desc: 'Drilling muds and fluid additives that keep boreholes stable, clean and moving.',
@@ -55,7 +67,6 @@ export default function Partners() {
       <main id="top" tabIndex={-1}>
         <section className="phead">
           <div className="wrap">
-            <p className="eyebrow">Partners</p>
             <h1 className="display">Equipment &amp; consumables we distribute</h1>
             <p className="lead">
               From fire suppression and drilling rigs to the fluids and spares that keep operations
@@ -86,27 +97,23 @@ export default function Partners() {
                     <li key={it}>{it}</li>
                   ))}
                 </ul>
+                <a className="backlink" href={`/products/#${p.key}`}>
+                  <span>{COUNT[p.key]} products in the catalogue</span>
+                  <svg width="12" height="9" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+                    <path
+                      d="M1 5h12m-4-4 4 4-4 4"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </a>
               </div>
             </div>
           </section>
         ))}
 
-        <section className="cat-cta">
-          <div className="wrap">
-            <a className="backlink" href="/products/">
-              <span>Browse the full catalogue</span>
-              <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-                <path
-                  d="M1 5h12m-4-4 4 4-4 4"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </a>
-          </div>
-        </section>
 
         <Cta />
       </main>
